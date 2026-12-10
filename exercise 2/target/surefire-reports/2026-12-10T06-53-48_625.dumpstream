@@ -1,0 +1,5 @@
+# Created at 2026-12-10T06:53:49.215
+Boot Manifest-JAR contains absolute paths in classpath 'D:\Akash\java_FSD_git_Repos\akash git\exercise 2\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

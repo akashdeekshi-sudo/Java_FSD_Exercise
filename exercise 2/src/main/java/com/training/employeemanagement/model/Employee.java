@@ -2,8 +2,12 @@ package com.training.employeemanagement.model;
 
 import java.time.LocalDate;
 import java.util.List;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
+@Document(collection = "employees")
 public class Employee {
+    @Id
     private Integer employeeId;
     private String firstName;
     private String lastName;
