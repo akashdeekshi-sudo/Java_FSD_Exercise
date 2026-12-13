@@ -77,7 +77,8 @@ public class AuthController {
 
     /** Clears the cookie by sending the same cookie with Max-Age=0. */
     @PostMapping("/logout")
-    @SecurityRequirement(name = "csrfToken")1
+    @SecurityRequirement(name = "csrfToken")
+    public ResponseEntity<ApiResponse<String>> logout() {
         ResponseCookie cookie = accessTokenCookie("", Duration.ZERO);
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
