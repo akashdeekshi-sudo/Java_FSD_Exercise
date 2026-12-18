@@ -21,7 +21,11 @@ function rewriteSetCookie(cookie) {
 
 export default async function handler(req, res) {
   const targetBase = (process.env.API_TARGET || DEFAULT_TARGET).replace(/\/+$/, '');
-  const targetUrl = `${targetBase}${req.url}`;
+  const incomingUrl = new URL(req.url, 'http://localhost');
+  const proxyPath = (incomingUrl.searchParams.get('__path') || '').replace(/^\/+/, '');
+  incomingUrl.searchParams.delete('__path');
+  const qs = incomingUrl.searchParams.toString();
+  const targetUrl = `${targetBase}/api/${proxyPath}${qs ? `?${qs}` : ''}`;
 
   const headers = new Headers();
   for (const [key, value] of Object.entries(req.headers)) {
