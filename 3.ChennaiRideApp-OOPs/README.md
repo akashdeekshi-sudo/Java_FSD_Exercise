@@ -64,7 +64,7 @@ MongoDB Atlas is configured in [application.properties](src/main/resources/appli
 | **Composition** | `Captain` has a `private final Vehicle vehicle` (required, non-null, lifecycle tied to captain). |
 | **Aggregation** | `Ride` references `Customer` (via `RideRequest`) and `Captain` independently. |
 | **Immutability / Value Objects** | `Money` (`BigDecimal`, scale 2, `HALF_UP`, non-negative), `Location` (coordinate equality), `FareReceipt`, `FareEstimate`, `RideRequest`, `OutstandingFee`, `TimelineEntry`. |
-| **Enums with fields & methods** | `VehicleType` (`canCarry()`), `RideStatus` (`isActive()`, `canBeCancelled()`), `CaptainStatus` (`canReceiveOffers()`), `PaymentMethod`, `PaymentStatus`, `CancellationReason` (nested `Party` enum). |
+| **Enums with fields & methods** | `VehicleType` (`canCarry()`), `RideStatus` (`isActive()`, `canBeCancelled()`), `CaptainStatus` (`canReceiveOffers()`), `PaymentMethod` (`getDisplayName()`, `isDigital()`), `PaymentStatus`, `CancellationReason` (nested `Party` enum). |
 | **`static` members** | `Customer.ID_COUNTER`, `Captain.ID_COUNTER`, `Ride.ID_COUNTER`, `FareReceipt.GST_PERCENT`, `EarningsService.COMMISSION_PERCENT`, `Money.ZERO`, `ChennaiPlaces` constants. |
 | **`final` keyword** | `final` classes (`Money`, `Location`, `Bike`, `Auto`, `CabEconomy`, `CabPremium`, `FareReceipt`), `final` methods (`Vehicle.calculateBaseFare()`, `User.equals()`, `User.hashCode()`, `User.moveTo()`), `final` fields. |
 | **`equals()` / `hashCode()` / `toString()`** | Entity equality by `id` in `User`, `Ride`, and `registrationNumber` in `Vehicle`; value equality in `Money` and `Location` (coordinates only); `Cab.toString()` reuses `super.toString()`. |

@@ -26,8 +26,9 @@ PASS | 24. Two Money.of(20) objects are equal
 PASS | 25. EarningsService.isBalanced() is true
 PASS | 26. Booking outside Chennai Metro throws OutOfServiceAreaException
 PASS | 27. Worked Example 3 cash dues added == ₹62.38 and books balance
+PASS | 28. PaymentMethod.isDigital() and WhatsAppNotifier/NotificationLog per-user recording
 --------------------------------------------------
-SelfCheck Summary: 27 PASSED, 0 FAILED (Total 27)
+SelfCheck Summary: 28 PASSED, 0 FAILED (Total 28)
 
 Running ChennaiRideApp...
 ==================================================================

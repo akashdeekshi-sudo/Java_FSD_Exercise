@@ -51,10 +51,6 @@ public class ChennaiRideApp {
         // 2. Happy path: Cab Economy Egmore -> Tambaram paid by Wallet
         System.out.println("[2] HAPPY PATH: Cab Economy (Egmore -> Tambaram) paid by Wallet");
         try {
-            // Temporarily raise short-trip captain or note rejection in #3; here let's use T. Nagar -> Chennai Airport
-            // Wait: Scenario 2 asks for Egmore -> Tambaram Cab Economy; ecoCapHighDues is skipped on Cash,
-            // for Wallet ecoCapShortTrip rejects (> 12 km) and ecoCapHighDues or ecoCapMain accepts.
-            // Let's keep ecoCapHighDues blocked on CASH in #9 and let ecoCapMain take #2 by placing ecoCapHighDues offline until #9 or at Anna Nagar.
             Ride r2 = world.rideService.bookRide(
                     world.arun, ChennaiPlaces.EGMORE, ChennaiPlaces.TAMBARAM,
                     VehicleType.CAB_ECONOMY, 2, PaymentMethod.WALLET);

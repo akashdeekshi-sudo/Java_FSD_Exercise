@@ -28,6 +28,7 @@ import com.ridehailing.notification.NotificationLog;
 import com.ridehailing.notification.PushNotifier;
 import com.ridehailing.notification.RideEvent;
 import com.ridehailing.notification.SmsNotifier;
+import com.ridehailing.notification.WhatsAppNotifier;
 import com.ridehailing.service.CaptainService;
 import com.ridehailing.service.EarningsService;
 import com.ridehailing.service.FareService;
@@ -364,5 +365,14 @@ public class SelfCheck {
         ex3Earn.recordRideSettlement(rEx3, PaymentMethod.CASH);
         check("27. Worked Example 3 cash dues added == ₹62.38 and books balance",
                 cEx3.getDuesOwed().equals(Money.of("62.38")) && ex3Earn.isBalanced());
+
+        // Bonus Check 28: PaymentMethod fields/methods & NotificationLog per-user recording with WhatsAppNotifier
+        WhatsAppNotifier whatsApp = new WhatsAppNotifier(nLog);
+        whatsApp.notify(cus1, RideEvent.CAPTAIN_ASSIGNED, "Captain on the way");
+        boolean hasWhatsAppEntry = nLog.forUser(cus1).stream()
+                .anyMatch(e -> "WHATSAPP".equals(e.getChannel()) && e.getEvent() == RideEvent.CAPTAIN_ASSIGNED);
+        check("28. PaymentMethod.isDigital() and WhatsAppNotifier/NotificationLog per-user recording",
+                PaymentMethod.UPI.isDigital() && PaymentMethod.WALLET.isDigital()
+                        && !PaymentMethod.CASH.isDigital() && hasWhatsAppEntry);
     }
 }

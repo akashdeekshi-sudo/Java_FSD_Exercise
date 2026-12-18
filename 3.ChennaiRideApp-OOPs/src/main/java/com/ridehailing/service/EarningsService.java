@@ -115,7 +115,7 @@ public class EarningsService {
         totalGst = totalGst.plus(receipt.getGst());
         totalPaidByCustomers = totalPaidByCustomers.plus(totalPaid);
 
-        if (method == PaymentMethod.CASH) {
+        if (!method.isDigital()) {
             totalCashCollected = totalCashCollected.plus(totalPaid);
             captainRecord.cashCollected = captainRecord.cashCollected.plus(totalPaid);
             Money dues = totalPaid.minus(rideCaptainShare);

@@ -50,7 +50,7 @@ public final class ChennaiWorld {
     public final Customer karthik;
     public final Customer meera;
 
-    // Seeded Captains (2 per vehicle type = 8 captains)
+    // Seeded Captains (9 captains across all 4 vehicle types)
     public final Captain bikeCapNearEgmore;
     public final Captain bikeCapNearVelachery;
     public final Captain autoCapNearTNagar;
